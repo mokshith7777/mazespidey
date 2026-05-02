@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeonMaze – Escape the Labyrinth</title>
+    <meta name="description"
+        content="A stunning procedurally-generated 2D neon maze game. Navigate, collect gems, dodge enemies and escape!" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ════════════════════ START SCREEN ════════════════════ -->
+    <div id="start-screen" class="overlay active">
+        <div class="overlay-card">
+            <div class="logo-glow">
+                <h1 class="logo">NEON<span>MAZE</span></h1>
+                <p class="tagline">Escape the Labyrinth</p>
+            </div>
+            <div class="controls-hint">
+                <div class="hint-row"><kbd>W A S D</kbd> or <kbd>↑ ← ↓ →</kbd> — Move</div>
+                <div class="hint-row"><kbd>Space</kbd> — Pause</div>
+                <div class="hint-row">Collect <span class="gem-icon">◆</span> gems · Avoid <span
+                        class="enemy-icon">◉</span> enemies</div>
+                <div class="hint-row">Find the <span class="exit-icon">⬡</span> exit to advance</div>
+            </div>
+            <button id="btn-start" class="btn-primary">START GAME</button>
+            <div class="difficulty-row">
+                <span class="diff-label">Difficulty:</span>
+                <button id="diff-easy" class="diff-btn active" data-diff="easy">Easy</button>
+                <button id="diff-medium" class="diff-btn" data-diff="medium">Medium</button>
+                <button id="diff-hard" class="diff-btn" data-diff="hard">Hard</button>
+            </div>
+        </div>
+        <div class="bg-particles" id="bg-particles"></div>
+    </div>
+
+    <!-- ════════════════════ PAUSE SCREEN ════════════════════ -->
+    <div id="pause-screen" class="overlay">
+        <div class="overlay-card small">
+            <h2 class="pause-title">PAUSED</h2>
+            <button id="btn-resume" class="btn-primary">RESUME</button>
+            <button id="btn-restart-pause" class="btn-secondary">RESTART</button>
+            <button id="btn-menu-pause" class="btn-secondary">MENU</button>
+        </div>
+    </div>
+
+    <!-- ════════════════════ GAME OVER SCREEN ════════════════════ -->
+    <div id="gameover-screen" class="overlay">
+        <div class="overlay-card small">
+            <h2 class="gameover-title">GAME OVER</h2>
+            <p id="gameover-msg" class="gameover-msg"></p>
+            <div class="score-display" id="final-score-display"></div>
+            <button id="btn-restart-go" class="btn-primary">PLAY AGAIN</button>
+            <button id="btn-menu-go" class="btn-secondary">MENU</button>
+        </div>
+    </div>
+
+    <!-- ════════════════════ WIN SCREEN ════════════════════ -->
+    <div id="win-screen" class="overlay">
+        <div class="overlay-card small">
+            <h2 class="win-title">LEVEL COMPLETE!</h2>
+            <div class="score-display" id="win-score-display"></div>
+            <button id="btn-next-level" class="btn-primary">NEXT LEVEL →</button>
+            <button id="btn-menu-win" class="btn-secondary">MENU</button>
+        </div>
+    </div>
+
+    <!-- ════════════════════ GAME HUD ════════════════════ -->
+    <div id="game-wrapper" class="hidden">
+        <header id="hud">
+            <div class="hud-left">
+                <div class="hud-item" id="hud-level">LEVEL <span id="val-level">1</span></div>
+                <div class="hud-item" id="hud-score">SCORE <span id="val-score">0</span></div>
+            </div>
+            <div class="hud-center">
+                <div class="hearts" id="hud-hearts"></div>
+            </div>
+            <div class="hud-right">
+                <div class="hud-item" id="hud-gems">◆ <span id="val-gems">0</span> / <span id="val-gems-total">0</span>
+                </div>
+                <div class="hud-item" id="hud-timer">⏱ <span id="val-timer">0:00</span></div>
+            </div>
+        </header>
+
+        <div id="canvas-container">
+            <canvas id="game-canvas"></canvas>
+            <canvas id="minimap-canvas"></canvas>
+        </div>
+
+        <div id="pause-btn-wrap">
+            <button id="btn-pause-hud" title="Pause (Space)">⏸</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
